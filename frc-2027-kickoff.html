@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BioCore Kickoff</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --canopy-teal: #1a3d4d;
+      --canopy-steel: #7eaec6;
+      --canopy-sky: #a2c7e0;
+      --canopy-cream: #f1e5bc;
+      --canopy-accent: #3474b4;
+      --canopy-ink: #0a0e12;
+      --first-blue: #3474b4;
+      --bg-card: rgba(241, 229, 188, 0.18);
+      --text: #f8f6f0;
+      --muted: #c5dce8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100dvh;
+      font-family: "Source Sans 3", system-ui, sans-serif;
+      color: var(--text);
+      background-color: var(--canopy-teal);
+      background-image:
+        linear-gradient(
+          180deg,
+          rgba(26, 61, 77, 0.82) 0%,
+          rgba(42, 85, 104, 0.5) 40%,
+          rgba(126, 174, 198, 0.35) 55%,
+          rgba(26, 61, 77, 0.88) 100%
+        ),
+        url("https://www.firstinspires.org/hs-fs/hubfs/web/brand/season/2027/downloads/first-canopy-frc-biocore-wallpaper-v1.png?width=1400");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 2rem 1.25rem 3rem;
+      text-align: center;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-family: Rajdhani, sans-serif;
+      font-weight: 700;
+      font-size: clamp(2rem, 8vw, 3.5rem);
+      line-height: 1.1;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: linear-gradient(135deg, var(--canopy-cream) 0%, var(--canopy-sky) 50%, #fff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      font-size: 1.15rem;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+      max-width: 28rem;
+    }
+
+    .subtitle strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .countdown-clock {
+      width: min(100%, 24rem);
+      margin-bottom: 1.25rem;
+    }
+
+    .countdown-clock h2 {
+      font-family: Rajdhani, sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--canopy-cream);
+      margin-bottom: 1rem;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(4.5rem, 1fr));
+      gap: 0.75rem;
+      width: 100%;
+      margin-bottom: 1rem;
+    }
+
+    .unit {
+      background: var(--bg-card);
+      border: 2px solid rgba(10, 14, 18, 0.35);
+      border-radius: 12px;
+      padding: 1rem 0.5rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .unit .value {
+      font-family: Rajdhani, sans-serif;
+      font-size: clamp(1.75rem, 6vw, 2.5rem);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--canopy-cream);
+      line-height: 1;
+    }
+
+    .unit .label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-top: 0.35rem;
+    }
+
+    .kickoff-line {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .kickoff-line time {
+      color: var(--text);
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+    }
+
+    a.btn {
+      display: inline-block;
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    a.btn:hover {
+      transform: translateY(-2px);
+    }
+
+    a.primary {
+      background: linear-gradient(135deg, var(--canopy-accent), var(--canopy-teal));
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(26, 61, 77, 0.45);
+    }
+
+    a.ghost {
+      border: 1px solid rgba(241, 229, 188, 0.45);
+      background: rgba(26, 61, 77, 0.35);
+      color: var(--text);
+    }
+
+    .kickoff-videos {
+      margin-top: 1.75rem;
+      width: min(100%, 72rem);
+    }
+
+    .kickoff-videos h2 {
+      font-family: Rajdhani, sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .video-panels {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      list-style: none;
+    }
+
+    .video-panel {
+      background: var(--bg-card);
+      border: 2px solid rgba(10, 14, 18, 0.35);
+      border-radius: 12px;
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+    }
+
+    .video-panel h3 {
+      font-family: Rajdhani, sans-serif;
+      font-size: clamp(0.75rem, 2vw, 0.95rem);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-align: center;
+      padding: 0.6rem 0.5rem;
+      color: var(--canopy-cream);
+      border-bottom: 2px solid rgba(10, 14, 18, 0.25);
+      line-height: 1.2;
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--canopy-ink);
+    }
+
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    @media (max-width: 900px) {
+      .video-panels {
+        grid-template-columns: 1fr;
+        max-width: 28rem;
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .countdown {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <p class="badge">FIRST Robotics Competition</p>
+  <h1>BioCore Kickoff</h1>
+  <p class="subtitle">
+    <strong>BIOCORE™</strong> presented by Haas — game reveal &amp; season start
+  </p>
+
+  <section class="countdown-clock" aria-labelledby="countdown-heading">
+    <h2 id="countdown-heading">Kickoff countdown</h2>
+    <div class="countdown" role="timer" aria-live="polite" aria-atomic="true">
+      <div class="unit"><div class="value" id="days">—</div><div class="label">Days</div></div>
+      <div class="unit"><div class="value" id="hours">—</div><div class="label">Hours</div></div>
+      <div class="unit"><div class="value" id="mins">—</div><div class="label">Minutes</div></div>
+      <div class="unit"><div class="value" id="secs">—</div><div class="label">Seconds</div></div>
+    </div>
+    <p class="kickoff-line">
+      Until kickoff:
+      <time id="kickoff-local" datetime="2027-01-09T12:00:00-05:00"></time>
+    </p>
+  </section>
+
+  <section class="kickoff-videos" aria-labelledby="kickoff-videos-heading">
+    <h2 id="kickoff-videos-heading">Kickoff</h2>
+    <ul class="video-panels">
+      <li class="video-panel">
+        <h3>FIRST CANOPY season reveal</h3>
+        <div class="video-frame">
+          <iframe
+            src="https://www.youtube.com/embed/boJWcbOxato"
+            title="FIRST CANOPY season reveal"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </li>
+      <li class="video-panel">
+        <h3>2026–2027 season teaser</h3>
+        <div class="video-frame">
+          <iframe
+            src="https://www.youtube.com/embed/ncbwmR5eJRc"
+            title="2026–2027 FIRST season teaser"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </li>
+      <li class="video-panel">
+        <h3>Get Ready to Grow with BIOCORE</h3>
+        <div class="video-frame">
+          <iframe
+            src="https://www.youtube.com/embed/Ksc0ZJl8NqQ"
+            title="Get Ready to Grow with BIOCORE"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <div class="links" style="margin-top: 1rem;">
+    <a class="btn ghost" href="https://www.firstinspires.org/programs/frc/game-and-season">FIRST game &amp; season</a>
+  </div>
+
+  <script>
+    const kickoff = new Date("2027-01-09T12:00:00-05:00");
+
+    document.getElementById("kickoff-local").textContent = new Intl.DateTimeFormat(
+      undefined,
+      {
+        weekday: "long",
+        month: "long",
+        day: "numeric",
+        year: "numeric",
+        hour: "numeric",
+        minute: "2-digit",
+        timeZoneName: "short",
+      }
+    ).format(kickoff);
+
+    function pad(n) {
+      return String(n).padStart(2, "0");
+    }
+
+    const timerEl = document.querySelector("[role=timer]");
+
+    function tick() {
+      const diff = kickoff - Date.now();
+
+      if (diff <= 0) {
+        document.getElementById("days").textContent = "0";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("mins").textContent = "00";
+        document.getElementById("secs").textContent = "00";
+        if (timerEl) timerEl.setAttribute("aria-label", "Kickoff has started");
+        return;
+      }
+
+      const totalSec = Math.floor(diff / 1000);
+      const days = Math.floor(totalSec / 86400);
+      const hours = Math.floor((totalSec % 86400) / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+
+      document.getElementById("days").textContent = days;
+      document.getElementById("hours").textContent = pad(hours);
+      document.getElementById("mins").textContent = pad(mins);
+      document.getElementById("secs").textContent = pad(secs);
+      if (timerEl) {
+        timerEl.setAttribute(
+          "aria-label",
+          `${days} days, ${hours} hours, ${mins} minutes, ${secs} seconds until kickoff`
+        );
+      }
+    }
+
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
