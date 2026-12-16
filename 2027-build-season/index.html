@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href="https://nerdherd4043.github.io/bot-barn/2027-build-season/" />
+  <title>NerdHerd Build Season</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;600;700&family=Ubuntu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --nh-navy: #213d63;
+      --nh-navy-deep: #152a45;
+      --nh-green: #73ad21;
+      --nh-green-soft: #b6d78a;
+      --nh-green-pale: #dffdb4;
+      --nh-royal: #3f48cc;
+      --nh-ink: #0a0a0a;
+      --bg-card: rgba(255, 255, 255, 0.92);
+      --text: #1a1a1a;
+      --muted: #4a5568;
+      --week-zero: #ff8a00;
+      --week-zero-bright: #ffc233;
+      --week-zero-bg: #fff4d6;
+      --week-two: #8b5cf6;
+      --week-two-bright: #c4b5fd;
+      --week-two-bg: #ede9fe;
+      --active: var(--nh-green);
+      --past: rgba(74, 85, 104, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100dvh;
+      font-family: Ubuntu, system-ui, sans-serif;
+      color: var(--text);
+      background-color: #f5f5f5;
+      background-image:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.78) 100%),
+        url("assets/cow.svg");
+      background-size: auto, cover;
+      background-position: center top;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      padding: 0 1.25rem 4.5rem;
+    }
+
+    .site-header {
+      margin: 0 -1.25rem 1.75rem;
+      position: relative;
+      border-bottom: 25px solid var(--nh-navy);
+      background: url("assets/cow.svg") center top / cover no-repeat;
+      box-shadow: 0 5px 5px -4px rgba(0, 0, 0, 0.45);
+    }
+
+    .site-header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem 1.25rem;
+      padding: 0.65rem 1rem 0.85rem;
+      min-height: 5.5rem;
+    }
+
+    .site-header .nh-logo {
+      width: min(11rem, 42vw);
+      height: auto;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
+    }
+
+    .site-header .connor {
+      width: min(4.25rem, 16vw);
+      height: auto;
+    }
+
+    .site-header .team-tag {
+      font-family: Oxanium, sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--nh-navy);
+      background: rgba(255, 255, 255, 0.85);
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      border: 2px solid var(--nh-green);
+    }
+
+    .wrap {
+      max-width: 52rem;
+      margin: 0 auto;
+    }
+
+    .badge {
+      font-family: Oxanium, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--nh-navy);
+      text-align: center;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-family: Oxanium, sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.85rem, 7vw, 2.75rem);
+      line-height: 1.15;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      text-align: center;
+      color: var(--nh-navy);
+      margin-bottom: 0.5rem;
+      text-shadow: 0 1px 0 #fff;
+    }
+
+    h1::after {
+      content: "";
+      display: block;
+      width: 4.5rem;
+      height: 4px;
+      margin: 0.65rem auto 0;
+      background: var(--nh-green);
+      border-radius: 2px;
+    }
+
+    .subhead {
+      text-align: center;
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 2rem;
+      max-width: 36rem;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .subhead strong {
+      color: var(--nh-navy);
+      font-weight: 600;
+    }
+
+    .page-intro {
+      margin-bottom: 2rem;
+    }
+
+    .page-section {
+      margin-bottom: 2.25rem;
+    }
+
+    .section-title {
+      font-family: Oxanium, sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--nh-navy);
+      text-align: center;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 3px solid var(--nh-green);
+    }
+
+    .section-lead {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: -0.35rem 0 1rem;
+      max-width: 40rem;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .countdown-section .section-title {
+      color: #c2410c;
+      border-bottom-color: var(--week-zero);
+      text-shadow: 0 0 20px rgba(255, 138, 0, 0.35);
+    }
+
+    .countdown-section .hero-card {
+      border-color: var(--week-zero);
+      background: linear-gradient(180deg, var(--week-zero-bg) 0%, rgba(255, 255, 255, 0.95) 55%);
+      box-shadow:
+        0 0 0 3px var(--week-zero-bright),
+        0 0 24px rgba(255, 138, 0, 0.35),
+        4px 5px 5px 0 #686868;
+    }
+
+    .countdown-section .hero-card::before {
+      background: linear-gradient(90deg, var(--week-zero), var(--week-zero-bright), var(--week-zero));
+      height: 8px;
+    }
+
+    .countdown-section .hero-card h3 {
+      color: #ea580c;
+      font-size: 1rem;
+      letter-spacing: 0.18em;
+      text-shadow: 0 0 12px rgba(255, 194, 51, 0.8);
+    }
+
+    .countdown-section .unit {
+      border-color: var(--week-zero-bright);
+      background: linear-gradient(165deg, #ea580c, #c2410c);
+      box-shadow: 0 0 14px rgba(255, 138, 0, 0.45);
+    }
+
+    .countdown-section .unit .label {
+      color: var(--week-zero-bg);
+    }
+
+    .week-zero-tag,
+    .week-zero-em {
+      color: #c2410c;
+      font-weight: 700;
+      text-shadow: 0 0 10px rgba(255, 194, 51, 0.65);
+    }
+
+    .week-two-tag,
+    .week-two-em {
+      color: #6d28d9;
+      font-weight: 700;
+      text-shadow: 0 0 10px rgba(196, 181, 253, 0.85);
+    }
+
+    .progress-meta .week-two-label {
+      color: var(--week-two);
+      font-weight: 700;
+      text-shadow: 0 0 10px rgba(139, 92, 246, 0.45);
+    }
+
+    .hero-card {
+      background: var(--bg-card);
+      border: 2px solid var(--nh-navy);
+      border-radius: 16px;
+      padding: 1.5rem 1.25rem;
+      box-shadow: 4px 5px 5px 0 #686868;
+      margin-bottom: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--nh-navy), var(--nh-green), var(--nh-navy));
+    }
+
+    .hero-card h3 {
+      font-family: Oxanium, sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--nh-navy);
+      margin-bottom: 0.75rem;
+      text-align: center;
+    }
+
+    .phase-label {
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--active);
+      margin-bottom: 1rem;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(4.5rem, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .unit {
+      background: var(--nh-navy);
+      border: 2px solid var(--nh-green);
+      border-radius: 12px;
+      padding: 1rem 0.5rem;
+      text-align: center;
+      box-shadow: 2px 3px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .unit .value {
+      font-family: Oxanium, sans-serif;
+      font-size: clamp(1.75rem, 6vw, 2.75rem);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #fff;
+      line-height: 1;
+    }
+
+    .unit .label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--nh-green-pale);
+      margin-top: 0.35rem;
+    }
+
+    .countdown-caption {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .countdown-caption time {
+      color: var(--text);
+    }
+
+    .progress-block {
+      margin-top: 1.25rem;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .progress-track {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(33, 61, 99, 0.2);
+      overflow: hidden;
+      border: 1px solid var(--nh-navy);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--nh-navy), var(--nh-green));
+      transition: width 0.4s ease;
+    }
+
+    .breakdown-card {
+      background: var(--bg-card);
+      border: 2px solid var(--nh-navy);
+      border-radius: 16px;
+      padding: 1.35rem 1.15rem 1.5rem;
+      box-shadow: 4px 5px 5px 0 #686868;
+    }
+
+    .breakdown-card h3 {
+      font-family: Oxanium, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .breakdown-card h3 ~ h3 {
+      margin-top: 1.25rem;
+    }
+
+    .season-summary {
+      text-align: center;
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 1.25rem;
+      line-height: 1.45;
+    }
+
+    .milestones {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+      gap: 0.6rem;
+      margin: 0 0 1.25rem;
+    }
+
+    .milestone {
+      background: var(--bg-card);
+      border: 2px solid var(--nh-navy);
+      border-radius: 10px;
+      padding: 0.65rem 0.75rem;
+      text-align: center;
+      font-size: 0.8rem;
+      box-shadow: 2px 3px 4px rgba(0, 0, 0, 0.12);
+    }
+
+    .milestone.passed:not(.milestone--week-zero):not(.milestone--week-two) {
+      opacity: 0.65;
+    }
+
+    .milestone--week-zero {
+      border: 3px solid var(--week-zero);
+      background: linear-gradient(145deg, var(--week-zero-bg), #ffe8a3);
+      box-shadow: 0 0 16px rgba(255, 138, 0, 0.5);
+    }
+
+    .milestone--week-zero .name {
+      color: #c2410c;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .milestone--week-zero .when {
+      color: #9a3412;
+      font-weight: 500;
+    }
+
+    .milestone--week-two {
+      border: 3px solid var(--week-two);
+      background: linear-gradient(145deg, var(--week-two-bg), #ddd6fe);
+      box-shadow: 0 0 16px rgba(139, 92, 246, 0.5);
+    }
+
+    .milestone--week-two .name {
+      color: #6d28d9;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .milestone--week-two .when {
+      color: #5b21b6;
+      font-weight: 500;
+    }
+
+    .milestone--week-zero.passed,
+    .milestone--week-two.passed {
+      opacity: 0.78;
+    }
+
+    .milestone .name {
+      font-family: Oxanium, sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      color: var(--nh-navy);
+      margin-bottom: 0.25rem;
+    }
+
+    .milestone .when {
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    .sprint-overview {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin: 0;
+      padding: 0;
+    }
+
+    .sprint-overview li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.35rem 0.75rem;
+      padding: 0.55rem 0.65rem;
+      border-radius: 10px;
+      border: 1px solid rgba(33, 61, 99, 0.35);
+      background: #fff;
+      font-size: 0.88rem;
+    }
+
+    .sprint-overview li.current {
+      border-color: var(--nh-green);
+      background: var(--nh-green-pale);
+    }
+
+    .sprint-overview li.past {
+      opacity: 0.7;
+    }
+
+    .sprint-overview li.week-two-spotlight {
+      border: 2px solid var(--week-two);
+      background: linear-gradient(90deg, var(--week-two-bg), #fff);
+      box-shadow: 0 0 12px rgba(139, 92, 246, 0.35);
+    }
+
+    .sprint-overview li.week-two-spotlight .ov-title {
+      color: #6d28d9;
+    }
+
+    .sprint-overview .ov-title {
+      font-family: Oxanium, sans-serif;
+      font-weight: 700;
+      color: var(--nh-navy);
+    }
+
+    .sprint-overview .ov-meta {
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .sprint-section .section-title {
+      margin-bottom: 0.35rem;
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .meeting-legend {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .sprint-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .sprint {
+      background: var(--bg-card);
+      border: 2px solid var(--nh-navy);
+      border-radius: 14px;
+      padding: 1.1rem 1rem;
+      box-shadow: 3px 4px 5px rgba(0, 0, 0, 0.15);
+    }
+
+    .sprint.current:not(.sprint--week-zero):not(.sprint--week-two):not(.final-highlight) {
+      border-color: var(--nh-green);
+      box-shadow: 0 0 0 2px var(--nh-green-pale), 3px 4px 5px rgba(0, 0, 0, 0.15);
+    }
+
+    .sprint--week-zero {
+      border-color: var(--week-zero);
+      box-shadow:
+        0 0 0 2px var(--week-zero-bright),
+        0 0 18px rgba(255, 138, 0, 0.3),
+        3px 4px 5px rgba(0, 0, 0, 0.15);
+    }
+
+    .sprint--week-two,
+    .sprint.final-highlight {
+      border-color: var(--week-two);
+      box-shadow:
+        0 0 0 2px var(--week-two-bright),
+        0 0 18px rgba(139, 92, 246, 0.35),
+        3px 4px 5px rgba(0, 0, 0, 0.15);
+    }
+
+    .sprint--week-two .sprint-title,
+    .sprint.final-highlight .sprint-title {
+      color: #6d28d9;
+    }
+
+    .sprint.past {
+      opacity: 0.72;
+    }
+
+    .sprint-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .sprint-title {
+      font-family: Oxanium, sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--nh-navy);
+      letter-spacing: 0.04em;
+    }
+
+    .sprint-range {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .sprint-badge {
+      font-family: Oxanium, sans-serif;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      background: var(--nh-green);
+      color: #fff;
+    }
+
+    .sprint-notes {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .sprint-notes .week-zero-tag {
+      display: inline-block;
+      padding: 0.1rem 0.45rem;
+      border-radius: 6px;
+      background: var(--week-zero-bright);
+      color: #7c2d12;
+      font-weight: 700;
+    }
+
+    .sprint-notes .week-two-tag {
+      display: inline-block;
+      padding: 0.1rem 0.45rem;
+      border-radius: 6px;
+      background: var(--week-two-bright);
+      color: #4c1d95;
+      font-weight: 700;
+    }
+
+    .meetings {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .meeting-chip {
+      font-size: 0.78rem;
+      padding: 0.35rem 0.55rem;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--nh-navy);
+    }
+
+    .meeting-chip.past {
+      color: var(--past);
+      border-color: transparent;
+    }
+
+    .meeting-chip.today {
+      border-color: var(--nh-green);
+      background: var(--nh-green-pale);
+      font-weight: 600;
+      scroll-margin-top: 6rem;
+      scroll-margin-bottom: 4rem;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+
+    a.btn {
+      display: inline-block;
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    a.btn:hover {
+      transform: translateY(-2px);
+    }
+
+    a.ghost {
+      font-family: Oxanium, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border: 2px solid var(--nh-navy);
+      background: #fff;
+      color: var(--nh-navy);
+    }
+
+    a.ghost:hover {
+      color: var(--nh-green);
+      border-bottom-color: var(--nh-green);
+      background: var(--nh-green-pale);
+    }
+
+    .site-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      background: #000;
+      color: #ddd;
+      font-family: Ubuntu, sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      z-index: 3;
+    }
+
+    .site-footer a {
+      color: #ddd;
+      text-decoration: none;
+    }
+
+    .site-footer a:hover {
+      border-bottom: 1px solid var(--nh-green);
+      color: #fff;
+    }
+
+    .sprint-badge[hidden] {
+      display: none;
+    }
+
+    @media (max-width: 380px) {
+      .countdown {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <img class="nh-logo" src="assets/nhlogo.svg" width="175" height="80" alt="NerdHerd team logo" />
+      <span class="team-tag">FRC Team 4043</span>
+      <img class="connor" src="assets/connor-cow.svg" width="72" height="72" alt="Connor the cow mascot" />
+    </div>
+  </header>
+
+  <div class="wrap">
+    <header class="page-intro">
+      <p class="badge">FIRST Robotics Competition · BIOCORE 2027</p>
+      <h1>NerdHerd Build Season</h1>
+      <p class="subhead">
+        Kickoff through <strong class="week-two-em">Week 2</strong> competition in two-week sprints.
+        Team meetings: <strong>Tuesday, Thursday, Friday &amp; Saturday</strong>.
+      </p>
+    </header>
+
+    <section class="page-section countdown-section" aria-labelledby="countdown-section-heading">
+      <h2 class="section-title" id="countdown-section-heading">Countdown</h2>
+      <p class="section-lead">Time until Week Zero from kickoff or today, whichever is later.</p>
+      <div class="hero-card" aria-labelledby="hero-heading">
+        <h3 id="hero-heading"><span class="week-zero-em">Week Zero</span></h3>
+        <p class="phase-label" id="phase-label">—</p>
+        <div class="countdown" role="timer" aria-live="polite" aria-atomic="true">
+          <div class="unit"><div class="value" id="days">—</div><div class="label">Days</div></div>
+          <div class="unit"><div class="value" id="hours">—</div><div class="label">Hours</div></div>
+          <div class="unit"><div class="value" id="mins">—</div><div class="label">Minutes</div></div>
+          <div class="unit"><div class="value" id="secs">—</div><div class="label">Seconds</div></div>
+        </div>
+        <p class="countdown-caption" id="countdown-caption">—</p>
+      </div>
+    </section>
+
+    <section class="page-section breakdown-section" aria-labelledby="breakdown-section-heading">
+      <h2 class="section-title" id="breakdown-section-heading">Breakdown</h2>
+      <p class="section-lead">Season arc, milestones, and sprint schedule at a glance.</p>
+      <div class="breakdown-card">
+        <p class="season-summary" id="season-summary">—</p>
+        <h3>Progress</h3>
+        <div class="progress-block">
+          <div class="progress-meta">
+            <span>Kickoff</span>
+            <span id="progress-pct">0%</span>
+            <span class="week-two-label">Week 2 ends</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+        <h3>Milestones</h3>
+        <div class="milestones" id="milestones" aria-label="Season milestones"></div>
+        <h3>Sprints</h3>
+        <ul class="sprint-overview" id="sprint-overview" aria-label="Two-week sprint overview"></ul>
+      </div>
+    </section>
+
+    <section class="page-section sprint-section" aria-labelledby="sprints-heading">
+      <h2 class="section-title" id="sprints-heading">Two-week sprints &amp; meetings</h2>
+      <p class="meeting-legend">Meeting days shown in your local timezone. Official FIRST times are Eastern.</p>
+      <ul class="sprint-list" id="sprint-list"></ul>
+    </section>
+
+    <div class="links">
+      <a class="btn ghost" href="../2027-kickoff/">Kickoff countdown</a>
+      <a class="btn ghost" href="https://nerdherd4043.org/">NerdHerd home</a>
+      <a class="btn ghost" href="https://www.firstinspires.org/programs/calendar">FIRST calendar</a>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <span>NerdHerd 4043</span>
+    <span aria-hidden="true">·</span>
+    <a href="https://nerdherd4043.org/">nerdherd4043.org</a>
+  </footer>
+
+  <script>
+    /** Official FIRST milestones (US Eastern, except all-day competition weeks). */
+    const MILESTONES = [
+      {
+        id: "kickoff",
+        name: "Kickoff",
+        at: "2027-01-09T12:00:00-05:00",
+        blurb: "BIOCORE game reveal",
+      },
+      {
+        id: "stop-build",
+        name: "Stop build",
+        at: "2027-02-11T15:00:00-05:00",
+        blurb: "Robot bag & tag",
+      },
+      {
+        id: "week-zero",
+        name: "Week Zero",
+        at: "2027-02-20T07:00:00-05:00",
+        deadline: true,
+        blurb: "Scrimmage deadline — robot on field",
+      },
+      {
+        id: "week-1",
+        name: "Week 1 events",
+        at: "2027-03-03T00:00:00-05:00",
+        end: "2027-03-07T23:59:59-05:00",
+        blurb: "Mar 3–7 competition",
+      },
+      {
+        id: "week-2",
+        name: "Week 2 events",
+        at: "2027-03-10T00:00:00-04:00",
+        end: "2027-03-14T23:59:59-04:00",
+        blurb: "Mar 10–14 competition",
+      },
+    ];
+
+    const KICKOFF = new Date(MILESTONES[0].at);
+    const WEEK_ZERO = new Date(MILESTONES[2].at);
+    const SEASON_END = new Date(MILESTONES[4].end);
+    const MEETING_DOW = [2, 4, 5, 6]; // Tue, Thu, Fri, Sat
+
+    const dateFmt = new Intl.DateTimeFormat(undefined, {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    });
+
+    const dateFmtLong = new Intl.DateTimeFormat(undefined, {
+      weekday: "short",
+      month: "short",
+      day: "numeric",
+    });
+
+    const timeFmt = new Intl.DateTimeFormat(undefined, {
+      weekday: "long",
+      month: "long",
+      day: "numeric",
+      year: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+      timeZoneName: "short",
+    });
+
+    function startOfLocalDay(d) {
+      const x = new Date(d);
+      x.setHours(0, 0, 0, 0);
+      return x;
+    }
+
+    function endOfLocalDay(d) {
+      const x = new Date(d);
+      x.setHours(23, 59, 59, 999);
+      return x;
+    }
+
+    function addDays(d, n) {
+      const x = new Date(d);
+      x.setDate(x.getDate() + n);
+      return x;
+    }
+
+    function pad(n) {
+      return String(n).padStart(2, "0");
+    }
+
+    /** Two-week sprints from kickoff local day through season end local day. */
+    function buildSprints() {
+      const sprints = [];
+      let cursor = startOfLocalDay(KICKOFF);
+      const end = endOfLocalDay(SEASON_END);
+      let index = 1;
+
+      while (cursor <= end) {
+        const sprintStart = new Date(cursor);
+        let sprintEnd = endOfLocalDay(addDays(cursor, 13));
+        const isFinal = sprintEnd >= end;
+        if (isFinal) sprintEnd = new Date(end);
+
+        sprints.push({
+          index,
+          start: sprintStart,
+          end: sprintEnd,
+          final: isFinal && sprintEnd.getTime() === end.getTime(),
+        });
+
+        cursor = startOfLocalDay(addDays(sprintEnd, 1));
+        index += 1;
+      }
+      return sprints;
+    }
+
+    function meetingsInRange(start, end) {
+      const out = [];
+      let d = startOfLocalDay(start);
+      const last = endOfLocalDay(end);
+      while (d <= last) {
+        if (MEETING_DOW.includes(d.getDay())) out.push(new Date(d));
+        d = addDays(d, 1);
+      }
+      return out;
+    }
+
+    function milestoneInSprint(m, sprintStart, sprintEnd) {
+      const t = new Date(m.at).getTime();
+      return t >= sprintStart.getTime() && t <= sprintEnd.getTime();
+    }
+
+    function milestoneClassFor(m) {
+      if (m.id === "week-zero") return " milestone--week-zero";
+      if (m.id === "week-2") return " milestone--week-two";
+      return "";
+    }
+
+    function sprintCardClass(isPast, isCurrent, sprintStart, sprintEnd, isFinal) {
+      let cls = "sprint" + (isPast ? " past" : "") + (isCurrent ? " current" : "");
+      if (isFinal) cls += " final-highlight";
+      const wz = MILESTONES.find((m) => m.id === "week-zero");
+      const w2 = MILESTONES[4];
+      if (milestoneInSprint(w2, sprintStart, sprintEnd)) cls += " sprint--week-two";
+      else if (milestoneInSprint(wz, sprintStart, sprintEnd)) cls += " sprint--week-zero";
+      return cls;
+    }
+
+    function renderMilestones(now) {
+      const el = document.getElementById("milestones");
+      if (el.dataset.rendered === "1") {
+        for (const box of el.children) {
+          const at = new Date(box.dataset.at);
+          box.classList.toggle("passed", at < now);
+        }
+        return;
+      }
+      el.innerHTML = "";
+      for (const m of MILESTONES) {
+        const box = document.createElement("div");
+        box.dataset.at = m.at;
+        box.className = "milestone" + milestoneClassFor(m);
+        const at = new Date(m.at);
+        if (at < now) box.classList.add("passed");
+        box.innerHTML =
+          `<div class="name">${m.name}</div>` +
+          `<div class="when">${m.end ? dateFmt.format(at) + " – " + dateFmt.format(new Date(m.end)) : timeFmt.format(at)}</div>`;
+        el.appendChild(box);
+      }
+      el.dataset.rendered = "1";
+    }
+
+    function sprintNotes(sprint, sprints) {
+      const parts = [];
+      const wz = MILESTONES.find((m) => m.id === "week-zero");
+      const sb = MILESTONES.find((m) => m.id === "stop-build");
+      if (milestoneInSprint(wz, sprint.start, sprint.end)) {
+        parts.push(
+          `<span class="week-zero-tag">Week Zero scrimmage</span> — ${timeFmt.format(new Date(wz.at))}`
+        );
+      }
+      if (milestoneInSprint(sb, sprint.start, sprint.end)) {
+        parts.push(`Stop build — ${timeFmt.format(new Date(sb.at))}`);
+      }
+      if (milestoneInSprint(MILESTONES[3], sprint.start, sprint.end)) {
+        parts.push("Week 1 competition window");
+      }
+      if (milestoneInSprint(MILESTONES[4], sprint.start, sprint.end)) {
+        parts.push('<span class="week-two-tag">Week 2 competition window</span>');
+      }
+      if (sprint.final) {
+        parts.push('<span class="week-two-tag">Final sprint through end of Week 2</span>');
+      }
+      return parts.join(" · ");
+    }
+
+    function renderSprints(now) {
+      const list = document.getElementById("sprint-list");
+      if (list.dataset.rendered === "1") {
+        const today = startOfLocalDay(now).getTime();
+        for (const li of list.children) {
+          const end = Number(li.dataset.end);
+          const start = Number(li.dataset.start);
+          const isPast = end < today;
+          const isCurrent =
+            !isPast && start <= endOfLocalDay(now).getTime() && end >= today;
+          const isFinal = li.dataset.final === "1";
+          li.className = sprintCardClass(
+            isPast,
+            isCurrent,
+            new Date(start),
+            new Date(end),
+            isFinal
+          );
+          const badge = li.querySelector(".sprint-badge");
+          if (badge) badge.hidden = !isCurrent;
+          for (const chip of li.querySelectorAll(".meeting-chip")) {
+            const chipDay = Number(chip.dataset.day);
+            chip.classList.toggle("past", chipDay < today);
+            chip.classList.toggle("today", chipDay === today);
+          }
+        }
+        return;
+      }
+
+      const sprints = buildSprints();
+      list.innerHTML = "";
+
+      for (const sprint of sprints) {
+        const li = document.createElement("li");
+        const isPast = sprint.end < startOfLocalDay(now);
+        const isCurrent = !isPast && sprint.start <= endOfLocalDay(now);
+        li.className = sprintCardClass(isPast, isCurrent, sprint.start, sprint.end, sprint.final);
+        li.dataset.start = String(sprint.start.getTime());
+        li.dataset.end = String(sprint.end.getTime());
+        li.dataset.final = sprint.final ? "1" : "0";
+
+        const meetings = meetingsInRange(sprint.start, sprint.end);
+        const notes = sprintNotes(sprint, sprints);
+        const todayMs = startOfLocalDay(now).getTime();
+
+        const chips = meetings
+          .map((md) => {
+            const dayStart = startOfLocalDay(md);
+            const dayMs = dayStart.getTime();
+            const today = dayMs === todayMs;
+            const past = dayMs < todayMs;
+            return `<span class="meeting-chip${past ? " past" : ""}${today ? " today" : ""}" data-day="${dayMs}">${dateFmtLong.format(md)}</span>`;
+          })
+          .join("");
+
+        li.innerHTML =
+          `<div class="sprint-head">` +
+          `<span class="sprint-title">Sprint ${sprint.index}${sprint.final ? " (final)" : ""}</span>` +
+          `<span class="sprint-badge"${isCurrent ? "" : " hidden"}>Current</span>` +
+          `</div>` +
+          `<div class="sprint-range">${dateFmt.format(sprint.start)} – ${dateFmt.format(sprint.end)} · ${meetings.length} meetings</div>` +
+          (notes ? `<p class="sprint-notes">${notes}</p>` : "") +
+          `<div class="meetings">${chips}</div>`;
+
+        list.appendChild(li);
+      }
+      list.dataset.rendered = "1";
+    }
+
+    function renderSeasonSummary() {
+      const el = document.getElementById("season-summary");
+      if (!el || el.dataset.rendered === "1") return;
+      const sprintCount = buildSprints().length;
+      el.innerHTML =
+        `<strong>${sprintCount} two-week sprints</strong> from ` +
+        `<time datetime="${KICKOFF.toISOString()}">${dateFmt.format(KICKOFF)}</time> through ` +
+        `<time datetime="${SEASON_END.toISOString()}">${dateFmt.format(SEASON_END)}</time> ` +
+        `( <span class="week-two-em">Week 2</span> competition). Meetings on Tue, Thu, Fri, and Sat.`;
+      el.dataset.rendered = "1";
+    }
+
+    function renderSprintOverview(now) {
+      const el = document.getElementById("sprint-overview");
+      if (!el) return;
+
+      const today = startOfLocalDay(now).getTime();
+
+      if (el.dataset.rendered === "1") {
+        for (const li of el.children) {
+          const end = Number(li.dataset.end);
+          const start = Number(li.dataset.start);
+          const isPast = end < today;
+          const isCurrent =
+            !isPast && start <= endOfLocalDay(now).getTime() && end >= today;
+          let cls = isPast ? "past" : isCurrent ? "current" : "";
+          if (li.dataset.final === "1") cls += " week-two-spotlight";
+          li.className = cls;
+        }
+        return;
+      }
+
+      el.innerHTML = "";
+      for (const sprint of buildSprints()) {
+        const meetings = meetingsInRange(sprint.start, sprint.end).length;
+        const li = document.createElement("li");
+        const isPast = sprint.end.getTime() < today;
+        const isCurrent =
+          !isPast &&
+          sprint.start.getTime() <= endOfLocalDay(now).getTime() &&
+          sprint.end.getTime() >= today;
+        let cls = isPast ? "past" : isCurrent ? "current" : "";
+        if (sprint.final) cls += " week-two-spotlight";
+        li.className = cls;
+        li.dataset.final = sprint.final ? "1" : "0";
+        li.dataset.start = String(sprint.start.getTime());
+        li.dataset.end = String(sprint.end.getTime());
+        li.innerHTML =
+          `<span class="ov-title">Sprint ${sprint.index}${sprint.final ? " (final)" : ""}</span>` +
+          `<span class="ov-meta">${dateFmt.format(sprint.start)} – ${dateFmt.format(sprint.end)} · ${meetings} meetings</span>`;
+        el.appendChild(li);
+      }
+      el.dataset.rendered = "1";
+    }
+
+    /** Ms remaining until Week Zero from max(kickoff, now). */
+    function weekZeroCountdownMs(now) {
+      const from = Math.max(KICKOFF.getTime(), now.getTime());
+      return WEEK_ZERO.getTime() - from;
+    }
+
+    function seasonPhase(now) {
+      if (now < KICKOFF) return "Pre-season";
+      if (now < new Date(MILESTONES[1].at)) return "Build season";
+      if (now < WEEK_ZERO) return "Bagged — Week Zero prep";
+      if (now < new Date(MILESTONES[3].at)) return "Competition — before Week 1";
+      if (now <= SEASON_END) return "Competition — Week 1–2";
+      return "After Week 2";
+    }
+
+    const timerEl = document.querySelector("[role=timer]");
+    const progressBar = document.getElementById("progress-bar");
+    let scrolledToTodayMeeting = false;
+
+    function scrollToTodayMeetingIfNeeded(now) {
+      if (scrolledToTodayMeeting) return;
+      if (!MEETING_DOW.includes(now.getDay())) return;
+
+      const chip = document.querySelector(".meeting-chip.today");
+      if (!chip) return;
+
+      scrolledToTodayMeeting = true;
+      const scrollBehavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth";
+      requestAnimationFrame(() => {
+        chip.scrollIntoView({ behavior: scrollBehavior, block: "center" });
+      });
+    }
+
+    function tick() {
+      const now = new Date();
+      document.getElementById("phase-label").textContent = seasonPhase(now);
+
+      const diff = weekZeroCountdownMs(now);
+      const beforeKickoff = now < KICKOFF;
+      const countLabel = "Until Week Zero scrimmage";
+
+      if (diff <= 0) {
+        document.getElementById("days").textContent = "0";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("mins").textContent = "00";
+        document.getElementById("secs").textContent = "00";
+        document.getElementById("countdown-caption").innerHTML =
+          `Week Zero has started — <time datetime="${WEEK_ZERO.toISOString()}">${timeFmt.format(WEEK_ZERO)}</time>`;
+        if (timerEl) timerEl.setAttribute("aria-label", "Week Zero has started");
+      } else {
+        const totalSec = Math.floor(diff / 1000);
+        const days = Math.floor(totalSec / 86400);
+        const hours = Math.floor((totalSec % 86400) / 3600);
+        const mins = Math.floor((totalSec % 3600) / 60);
+        const secs = totalSec % 60;
+        document.getElementById("days").textContent = days;
+        document.getElementById("hours").textContent = pad(hours);
+        document.getElementById("mins").textContent = pad(mins);
+        document.getElementById("secs").textContent = pad(secs);
+        if (timerEl) {
+          timerEl.setAttribute(
+            "aria-label",
+            `${days} days, ${hours} hours, ${mins} minutes, ${secs} seconds — ${countLabel}`
+          );
+        }
+        const fromNote = beforeKickoff
+          ? " (from kickoff)"
+          : "";
+        document.getElementById("countdown-caption").innerHTML =
+          `${countLabel}${fromNote}: <time datetime="${WEEK_ZERO.toISOString()}">${timeFmt.format(WEEK_ZERO)}</time>`;
+      }
+
+      const span = SEASON_END - KICKOFF;
+      const elapsed = Math.min(Math.max(now - KICKOFF, 0), span);
+      const pct = span > 0 ? Math.round((elapsed / span) * 100) : 0;
+      document.getElementById("progress-pct").textContent = `${pct}%`;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+      progressBar.setAttribute("aria-valuenow", String(pct));
+
+      renderSeasonSummary();
+      renderMilestones(now);
+      renderSprintOverview(now);
+      renderSprints(now);
+      scrollToTodayMeetingIfNeeded(now);
+    }
+
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
