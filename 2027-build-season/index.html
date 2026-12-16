@@ -282,6 +282,10 @@
       margin-bottom: 1rem;
     }
 
+    .countdown--shop {
+      grid-template-columns: repeat(3, minmax(5rem, 1fr));
+    }
+
     .unit {
       background: var(--nh-navy);
       border: 2px solid var(--nh-green);
@@ -721,6 +725,10 @@
       .countdown {
         grid-template-columns: repeat(2, 1fr);
       }
+
+      .countdown--shop {
+        grid-template-columns: 1fr;
+      }
     }
 
   </style>
@@ -746,15 +754,16 @@
 
     <section class="page-section countdown-section" aria-labelledby="countdown-section-heading">
       <h2 class="section-title" id="countdown-section-heading">Countdown</h2>
-      <p class="section-lead">Time until Week Zero from kickoff or today, whichever is later.</p>
+      <p class="section-lead">
+        Shop hours left until Week Zero (Tue, Thu &amp; Fri 2.5h · Sat 7h), from kickoff or today—whichever is later.
+      </p>
       <div class="hero-card" aria-labelledby="hero-heading">
-        <h3 id="hero-heading"><span class="week-zero-em">Week Zero</span></h3>
+        <h3 id="hero-heading">Shop Hours till Week Zero</h3>
         <p class="phase-label" id="phase-label">—</p>
-        <div class="countdown" role="timer" aria-live="polite" aria-atomic="true">
-          <div class="unit"><div class="value" id="days">—</div><div class="label">Days</div></div>
-          <div class="unit"><div class="value" id="hours">—</div><div class="label">Hours</div></div>
-          <div class="unit"><div class="value" id="mins">—</div><div class="label">Minutes</div></div>
-          <div class="unit"><div class="value" id="secs">—</div><div class="label">Seconds</div></div>
+        <div class="countdown countdown--shop" role="timer" aria-live="polite" aria-atomic="true">
+          <div class="unit"><div class="value" id="shop-hrs">—</div><div class="label">Shop hrs</div></div>
+          <div class="unit"><div class="value" id="shop-min">—</div><div class="label">Min</div></div>
+          <div class="unit"><div class="value" id="shop-meetings">—</div><div class="label">Meetings</div></div>
         </div>
         <p class="countdown-caption" id="countdown-caption">—</p>
       </div>
@@ -843,7 +852,9 @@
     const KICKOFF = new Date(MILESTONES[0].at);
     const WEEK_ZERO = new Date(MILESTONES[2].at);
     const SEASON_END = new Date(MILESTONES[4].end);
-    const MEETING_DOW = [2, 4, 5, 6]; // Tue, Thu, Fri, Sat
+    /** Tue, Thu, Fri: 2.5h · Sat: 7h */
+    const SHOP_HOURS_BY_DOW = { 2: 2.5, 4: 2.5, 5: 2.5, 6: 7 };
+    const MEETING_DOW = Object.keys(SHOP_HOURS_BY_DOW).map(Number);
 
     const dateFmt = new Intl.DateTimeFormat(undefined, {
       month: "short",
@@ -1119,10 +1130,37 @@
       el.dataset.rendered = "1";
     }
 
-    /** Ms remaining until Week Zero from max(kickoff, now). */
-    function weekZeroCountdownMs(now) {
-      const from = Math.max(KICKOFF.getTime(), now.getTime());
-      return WEEK_ZERO.getTime() - from;
+    function shopCountFrom(now) {
+      return new Date(Math.max(KICKOFF.getTime(), now.getTime()));
+    }
+
+    function meetingDaysBeforeWeekZero(from) {
+      let count = 0;
+      let d = startOfLocalDay(from);
+      const wzDay = startOfLocalDay(WEEK_ZERO);
+      while (d < wzDay) {
+        if (SHOP_HOURS_BY_DOW[d.getDay()] !== undefined) count += 1;
+        d = addDays(d, 1);
+      }
+      return count;
+    }
+
+    function remainingShopHoursUntilWeekZero(now) {
+      let total = 0;
+      let d = startOfLocalDay(shopCountFrom(now));
+      const wzDay = startOfLocalDay(WEEK_ZERO);
+      while (d < wzDay) {
+        const hrs = SHOP_HOURS_BY_DOW[d.getDay()];
+        if (hrs !== undefined) total += hrs;
+        d = addDays(d, 1);
+      }
+      return total;
+    }
+
+    function formatShopHoursParts(shopHours) {
+      const whole = Math.floor(shopHours);
+      const min = Math.round((shopHours - whole) * 60);
+      return { whole, min: min === 60 ? 0 : min, display: shopHours.toFixed(1) };
     }
 
     function seasonPhase(now) {
@@ -1158,39 +1196,34 @@
       const now = new Date();
       document.getElementById("phase-label").textContent = seasonPhase(now);
 
-      const diff = weekZeroCountdownMs(now);
       const beforeKickoff = now < KICKOFF;
-      const countLabel = "Until Week Zero scrimmage";
+      const pastWeekZero = now >= WEEK_ZERO;
+      const shopHours = remainingShopHoursUntilWeekZero(now);
+      const meetingsLeft = meetingDaysBeforeWeekZero(shopCountFrom(now));
+      const countLabel = "Shop hours until Week Zero scrimmage";
 
-      if (diff <= 0) {
-        document.getElementById("days").textContent = "0";
-        document.getElementById("hours").textContent = "00";
-        document.getElementById("mins").textContent = "00";
-        document.getElementById("secs").textContent = "00";
+      if (pastWeekZero || shopHours <= 0) {
+        document.getElementById("shop-hrs").textContent = "0";
+        document.getElementById("shop-min").textContent = "00";
+        document.getElementById("shop-meetings").textContent = "0";
         document.getElementById("countdown-caption").innerHTML =
           `Week Zero has started — <time datetime="${WEEK_ZERO.toISOString()}">${timeFmt.format(WEEK_ZERO)}</time>`;
         if (timerEl) timerEl.setAttribute("aria-label", "Week Zero has started");
       } else {
-        const totalSec = Math.floor(diff / 1000);
-        const days = Math.floor(totalSec / 86400);
-        const hours = Math.floor((totalSec % 86400) / 3600);
-        const mins = Math.floor((totalSec % 3600) / 60);
-        const secs = totalSec % 60;
-        document.getElementById("days").textContent = days;
-        document.getElementById("hours").textContent = pad(hours);
-        document.getElementById("mins").textContent = pad(mins);
-        document.getElementById("secs").textContent = pad(secs);
+        const parts = formatShopHoursParts(shopHours);
+        document.getElementById("shop-hrs").textContent = parts.whole;
+        document.getElementById("shop-min").textContent = pad(parts.min);
+        document.getElementById("shop-meetings").textContent = meetingsLeft;
         if (timerEl) {
           timerEl.setAttribute(
             "aria-label",
-            `${days} days, ${hours} hours, ${mins} minutes, ${secs} seconds — ${countLabel}`
+            `${parts.display} shop hours, ${meetingsLeft} meetings — ${countLabel}`
           );
         }
-        const fromNote = beforeKickoff
-          ? " (from kickoff)"
-          : "";
+        const fromNote = beforeKickoff ? " (from kickoff)" : "";
         document.getElementById("countdown-caption").innerHTML =
-          `${countLabel}${fromNote}: <time datetime="${WEEK_ZERO.toISOString()}">${timeFmt.format(WEEK_ZERO)}</time>`;
+          `${parts.display} shop hours left${fromNote} until Week Zero: ` +
+          `<time datetime="${WEEK_ZERO.toISOString()}">${timeFmt.format(WEEK_ZERO)}</time>`;
       }
 
       const span = SEASON_END - KICKOFF;
