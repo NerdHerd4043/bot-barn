@@ -28,6 +28,15 @@
       --week-two-bg: #ede9fe;
       --active: var(--nh-green);
       --past: rgba(74, 85, 104, 0.55);
+      --sprint-1: #0e7490;
+      --sprint-1-bright: #22d3ee;
+      --sprint-1-bg: #ecfeff;
+      --sprint-2: #3f48cc;
+      --sprint-2-bright: #a5b4fc;
+      --sprint-2-bg: #eef2ff;
+      --sprint-3: #15803d;
+      --sprint-3-bright: var(--nh-green-soft);
+      --sprint-3-bg: var(--nh-green-pale);
     }
 
     * {
@@ -436,6 +445,12 @@
       font-weight: 500;
     }
 
+    .milestone--week-two .place {
+      color: #5b21b6;
+      font-weight: 600;
+      margin-top: 0.2rem;
+    }
+
     .milestone--week-zero.passed,
     .milestone--week-two.passed {
       opacity: 0.78;
@@ -454,6 +469,12 @@
     .milestone .when {
       color: var(--muted);
       line-height: 1.3;
+    }
+
+    .milestone .place {
+      font-size: 0.75rem;
+      line-height: 1.25;
+      margin-top: 0.15rem;
     }
 
     .sprint-overview {
@@ -478,23 +499,60 @@
       font-size: 0.88rem;
     }
 
-    .sprint-overview li.current {
-      border-color: var(--nh-green);
-      background: var(--nh-green-pale);
-    }
-
     .sprint-overview li.past {
       opacity: 0.7;
     }
 
-    .sprint-overview li.week-two-spotlight {
+    .sprint-overview li.sprint-ov--1 {
+      border-color: var(--sprint-1);
+      background: linear-gradient(90deg, var(--sprint-1-bg), #fff);
+    }
+
+    .sprint-overview li.sprint-ov--1 .ov-title {
+      color: var(--sprint-1);
+    }
+
+    .sprint-overview li.sprint-ov--2 {
+      border-color: var(--sprint-2);
+      background: linear-gradient(90deg, var(--sprint-2-bg), #fff);
+    }
+
+    .sprint-overview li.sprint-ov--2 .ov-title {
+      color: var(--sprint-2);
+    }
+
+    .sprint-overview li.sprint-ov--3 {
+      border-color: var(--sprint-3);
+      background: linear-gradient(90deg, var(--sprint-3-bg), #fff);
+    }
+
+    .sprint-overview li.sprint-ov--3 .ov-title {
+      color: var(--sprint-3);
+    }
+
+    .sprint-overview li.sprint-ov--4 {
+      border: 2px solid var(--week-zero);
+      background: linear-gradient(90deg, var(--week-zero-bg), #fff);
+      box-shadow: 0 0 12px rgba(255, 138, 0, 0.28);
+    }
+
+    .sprint-overview li.sprint-ov--4 .ov-title {
+      color: #c2410c;
+    }
+
+    .sprint-overview li.sprint-ov--5 {
       border: 2px solid var(--week-two);
       background: linear-gradient(90deg, var(--week-two-bg), #fff);
       box-shadow: 0 0 12px rgba(139, 92, 246, 0.35);
     }
 
-    .sprint-overview li.week-two-spotlight .ov-title {
+    .sprint-overview li.sprint-ov--5 .ov-title {
       color: #6d28d9;
+    }
+
+    .sprint-overview li.current {
+      outline: 2px solid var(--nh-green);
+      outline-offset: 1px;
     }
 
     .sprint-overview .ov-title {
@@ -528,42 +586,144 @@
     }
 
     .sprint {
-      background: var(--bg-card);
-      border: 2px solid var(--nh-navy);
+      --s-accent: var(--nh-navy);
+      --s-accent-bright: var(--nh-green-pale);
+      --s-bg: var(--bg-card);
+      background: linear-gradient(180deg, var(--s-bg) 0%, var(--bg-card) 68%);
+      border: 2px solid var(--s-accent);
       border-radius: 14px;
       padding: 1.1rem 1rem;
       box-shadow: 3px 4px 5px rgba(0, 0, 0, 0.15);
     }
 
-    .sprint.current:not(.sprint--week-zero):not(.sprint--week-two):not(.final-highlight) {
-      border-color: var(--nh-green);
-      box-shadow: 0 0 0 2px var(--nh-green-pale), 3px 4px 5px rgba(0, 0, 0, 0.15);
+    .sprint.sprint--1 {
+      --s-accent: var(--sprint-1);
+      --s-accent-bright: var(--sprint-1-bright);
+      --s-bg: var(--sprint-1-bg);
     }
 
-    .sprint--week-zero {
-      border-color: var(--week-zero);
-      box-shadow:
-        0 0 0 2px var(--week-zero-bright),
-        0 0 18px rgba(255, 138, 0, 0.3),
-        3px 4px 5px rgba(0, 0, 0, 0.15);
+    .sprint.sprint--1 .sprint-title {
+      color: var(--sprint-1);
     }
 
-    .sprint--week-two,
-    .sprint.final-highlight {
-      border-color: var(--week-two);
-      box-shadow:
-        0 0 0 2px var(--week-two-bright),
-        0 0 18px rgba(139, 92, 246, 0.35),
-        3px 4px 5px rgba(0, 0, 0, 0.15);
+    .sprint.sprint--1 .sprint-badge {
+      background: var(--sprint-1);
     }
 
-    .sprint--week-two .sprint-title,
-    .sprint.final-highlight .sprint-title {
+    .sprint.sprint--2 {
+      --s-accent: var(--sprint-2);
+      --s-accent-bright: var(--sprint-2-bright);
+      --s-bg: var(--sprint-2-bg);
+    }
+
+    .sprint.sprint--2 .sprint-title {
+      color: var(--sprint-2);
+    }
+
+    .sprint.sprint--2 .sprint-badge {
+      background: var(--sprint-2);
+    }
+
+    .sprint.sprint--3 {
+      --s-accent: var(--sprint-3);
+      --s-accent-bright: var(--sprint-3-bright);
+      --s-bg: var(--sprint-3-bg);
+    }
+
+    .sprint.sprint--3 .sprint-title {
+      color: var(--sprint-3);
+    }
+
+    .sprint.sprint--3 .sprint-badge {
+      background: var(--sprint-3);
+    }
+
+    .sprint.sprint--4 {
+      --s-accent: var(--week-zero);
+      --s-accent-bright: var(--week-zero-bright);
+      --s-bg: var(--week-zero-bg);
+    }
+
+    .sprint.sprint--4 .sprint-title {
+      color: #c2410c;
+    }
+
+    .sprint.sprint--4 .sprint-badge {
+      background: #ea580c;
+    }
+
+    .sprint.sprint--5 {
+      --s-accent: var(--week-two);
+      --s-accent-bright: var(--week-two-bright);
+      --s-bg: var(--week-two-bg);
+    }
+
+    .sprint.sprint--5 .sprint-title {
       color: #6d28d9;
+    }
+
+    .sprint.sprint--5 .sprint-badge {
+      background: #7c3aed;
+    }
+
+    .sprint.sprint--deadline {
+      border-width: 3px;
+      box-shadow:
+        0 0 0 2px var(--s-accent-bright),
+        0 0 22px color-mix(in srgb, var(--s-accent) 38%, transparent),
+        3px 4px 5px rgba(0, 0, 0, 0.15);
+    }
+
+    .sprint.sprint--deadline::before {
+      content: "Deadline sprint";
+      display: block;
+      font-family: Oxanium, sans-serif;
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--s-accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .sprint.current {
+      box-shadow:
+        0 0 0 2px var(--nh-green),
+        0 0 0 4px var(--s-accent-bright),
+        0 0 16px color-mix(in srgb, var(--s-accent) 25%, transparent),
+        3px 4px 5px rgba(0, 0, 0, 0.15);
+    }
+
+    .sprint.sprint--deadline.current {
+      box-shadow:
+        0 0 0 2px var(--nh-green),
+        0 0 0 4px var(--s-accent-bright),
+        0 0 26px color-mix(in srgb, var(--s-accent) 42%, transparent),
+        3px 4px 5px rgba(0, 0, 0, 0.15);
     }
 
     .sprint.past {
       opacity: 0.72;
+    }
+
+    .sprint.sprint--1 .meeting-chip:not(.past) {
+      border-color: var(--sprint-1);
+    }
+
+    .sprint.sprint--2 .meeting-chip:not(.past) {
+      border-color: var(--sprint-2);
+    }
+
+    .sprint.sprint--3 .meeting-chip:not(.past) {
+      border-color: var(--sprint-3);
+    }
+
+    .sprint.sprint--4 .meeting-chip:not(.past) {
+      border-color: var(--week-zero);
+    }
+
+    .sprint.sprint--5 .meeting-chip:not(.past) {
+      border-color: var(--week-two);
     }
 
     .sprint-head {
@@ -747,7 +907,9 @@
       <p class="badge">FIRST Robotics Competition · BIOCORE 2027</p>
       <h1>NerdHerd Build Season</h1>
       <p class="subhead">
-        Kickoff through <strong class="week-two-em">Week 2</strong> competition in two-week sprints.
+        <strong>Five</strong> two-week sprints from kickoff through <strong>March 11</strong>.
+        Week 1 competition <strong>Friday &amp; Saturday</strong> (in sprint 5).
+        Week 2 at <strong>Wilsonville High School</strong>, <strong>Mar 12–14</strong>.
         Team meetings: <strong>Tuesday, Thursday, Friday &amp; Saturday</strong>.
       </p>
     </header>
@@ -779,7 +941,7 @@
           <div class="progress-meta">
             <span>Kickoff</span>
             <span id="progress-pct">0%</span>
-            <span class="week-two-label">Week 2 ends</span>
+            <span class="week-two-label">Build season ends</span>
           </div>
           <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
             <div class="progress-fill" id="progress-fill"></div>
@@ -794,7 +956,10 @@
 
     <section class="page-section sprint-section" aria-labelledby="sprints-heading">
       <h2 class="section-title" id="sprints-heading">Two-week sprints &amp; meetings</h2>
-      <p class="meeting-legend">Meeting days shown in your local timezone. Official FIRST times are Eastern.</p>
+      <p class="meeting-legend">
+        Meeting days shown in your local timezone. Official FIRST times are Eastern.
+        Sprints 1–3: cyan, royal, and green; <strong>sprints 4–5</strong> are highlighted deadline sprints (Week Zero scrimmage · Week 1 &amp; Mar 11).
+      </p>
       <ul class="sprint-list" id="sprint-list"></ul>
     </section>
 
@@ -812,7 +977,7 @@
   </footer>
 
   <script>
-    /** Official FIRST milestones (US Eastern, except all-day competition weeks). */
+    /** Official FIRST milestones (US Eastern). Week 2 Wilsonville HS Mar 12–14 (Pacific). */
     const MILESTONES = [
       {
         id: "kickoff",
@@ -829,29 +994,34 @@
       {
         id: "week-zero",
         name: "Week Zero",
-        at: "2027-02-20T07:00:00-05:00",
+        at: "2027-02-21T08:00:00-08:00",
         deadline: true,
         blurb: "Scrimmage deadline — robot on field",
       },
       {
         id: "week-1",
         name: "Week 1 events",
-        at: "2027-03-03T00:00:00-05:00",
+        at: "2027-03-06T00:00:00-05:00",
         end: "2027-03-07T23:59:59-05:00",
-        blurb: "Mar 3–7 competition",
+        blurb: "Mar 6–7 competition (Fri–Sat)",
       },
       {
         id: "week-2",
-        name: "Week 2 events",
-        at: "2027-03-10T00:00:00-04:00",
-        end: "2027-03-14T23:59:59-04:00",
-        blurb: "Mar 10–14 competition",
+        name: "Week 2 competition",
+        place: "Wilsonville High School",
+        at: "2027-03-12T00:00:00-08:00",
+        end: "2027-03-14T23:59:59-07:00",
+        blurb: "Mar 12–14 · Wilsonville HS",
       },
     ];
 
     const KICKOFF = new Date(MILESTONES[0].at);
     const WEEK_ZERO = new Date(MILESTONES[2].at);
-    const SEASON_END = new Date(MILESTONES[4].end);
+    const SEASON_END = (() => {
+      const x = new Date(2027, 2, 11);
+      x.setHours(23, 59, 59, 999);
+      return x;
+    })();
     /** Tue, Thu, Fri: 2.5h · Sat: 7h */
     const SHOP_HOURS_BY_DOW = { 2: 2.5, 4: 2.5, 5: 2.5, 6: 7 };
     const MEETING_DOW = Object.keys(SHOP_HOURS_BY_DOW).map(Number);
@@ -900,7 +1070,7 @@
       return String(n).padStart(2, "0");
     }
 
-    /** Two-week sprints from kickoff local day through season end local day. */
+    /** Five two-week sprints from kickoff through build season end (Mar 11 local). */
     function buildSprints() {
       const sprints = [];
       let cursor = startOfLocalDay(KICKOFF);
@@ -948,13 +1118,18 @@
       return "";
     }
 
-    function sprintCardClass(isPast, isCurrent, sprintStart, sprintEnd, isFinal) {
-      let cls = "sprint" + (isPast ? " past" : "") + (isCurrent ? " current" : "");
-      if (isFinal) cls += " final-highlight";
-      const wz = MILESTONES.find((m) => m.id === "week-zero");
-      const w2 = MILESTONES[4];
-      if (milestoneInSprint(w2, sprintStart, sprintEnd)) cls += " sprint--week-two";
-      else if (milestoneInSprint(wz, sprintStart, sprintEnd)) cls += " sprint--week-zero";
+    function sprintCardClass(isPast, isCurrent, sprintIndex) {
+      let cls = `sprint sprint--${sprintIndex}`;
+      if (sprintIndex === 4 || sprintIndex === 5) cls += " sprint--deadline";
+      if (isPast) cls += " past";
+      if (isCurrent) cls += " current";
+      return cls;
+    }
+
+    function sprintOverviewClass(isPast, isCurrent, sprintIndex) {
+      let cls = `sprint-ov--${sprintIndex}`;
+      if (isPast) cls += " past";
+      if (isCurrent) cls += " current";
       return cls;
     }
 
@@ -974,9 +1149,14 @@
         box.className = "milestone" + milestoneClassFor(m);
         const at = new Date(m.at);
         if (at < now) box.classList.add("passed");
+        const whenLine = m.end
+          ? dateFmt.format(at) + " – " + dateFmt.format(new Date(m.end))
+          : timeFmt.format(at);
+        const placeLine = m.place ? `<div class="place">${m.place}</div>` : "";
         box.innerHTML =
           `<div class="name">${m.name}</div>` +
-          `<div class="when">${m.end ? dateFmt.format(at) + " – " + dateFmt.format(new Date(m.end)) : timeFmt.format(at)}</div>`;
+          `<div class="when">${whenLine}</div>` +
+          placeLine;
         el.appendChild(box);
       }
       el.dataset.rendered = "1";
@@ -995,13 +1175,15 @@
         parts.push(`Stop build — ${timeFmt.format(new Date(sb.at))}`);
       }
       if (milestoneInSprint(MILESTONES[3], sprint.start, sprint.end)) {
-        parts.push("Week 1 competition window");
+        parts.push("Week 1 competition (Fri–Sat)");
       }
       if (milestoneInSprint(MILESTONES[4], sprint.start, sprint.end)) {
-        parts.push('<span class="week-two-tag">Week 2 competition window</span>');
+        parts.push(
+          '<span class="week-two-tag">Week 2 — Wilsonville HS (Mar 12–14)</span>'
+        );
       }
       if (sprint.final) {
-        parts.push('<span class="week-two-tag">Final sprint through end of Week 2</span>');
+        parts.push('<span class="week-two-tag">Final sprint — build season ends Mar 11</span>');
       }
       return parts.join(" · ");
     }
@@ -1016,14 +1198,8 @@
           const isPast = end < today;
           const isCurrent =
             !isPast && start <= endOfLocalDay(now).getTime() && end >= today;
-          const isFinal = li.dataset.final === "1";
-          li.className = sprintCardClass(
-            isPast,
-            isCurrent,
-            new Date(start),
-            new Date(end),
-            isFinal
-          );
+          const sprintIndex = Number(li.dataset.sprintIndex);
+          li.className = sprintCardClass(isPast, isCurrent, sprintIndex);
           const badge = li.querySelector(".sprint-badge");
           if (badge) badge.hidden = !isCurrent;
           for (const chip of li.querySelectorAll(".meeting-chip")) {
@@ -1042,10 +1218,10 @@
         const li = document.createElement("li");
         const isPast = sprint.end < startOfLocalDay(now);
         const isCurrent = !isPast && sprint.start <= endOfLocalDay(now);
-        li.className = sprintCardClass(isPast, isCurrent, sprint.start, sprint.end, sprint.final);
+        li.className = sprintCardClass(isPast, isCurrent, sprint.index);
         li.dataset.start = String(sprint.start.getTime());
         li.dataset.end = String(sprint.end.getTime());
-        li.dataset.final = sprint.final ? "1" : "0";
+        li.dataset.sprintIndex = String(sprint.index);
 
         const meetings = meetingsInRange(sprint.start, sprint.end);
         const notes = sprintNotes(sprint, sprints);
@@ -1083,7 +1259,7 @@
         `<strong>${sprintCount} two-week sprints</strong> from ` +
         `<time datetime="${KICKOFF.toISOString()}">${dateFmt.format(KICKOFF)}</time> through ` +
         `<time datetime="${SEASON_END.toISOString()}">${dateFmt.format(SEASON_END)}</time> ` +
-        `( <span class="week-two-em">Week 2</span> competition). Meetings on Tue, Thu, Fri, and Sat.`;
+        `(build season ends Mar 11; Week 1 Fri–Sat; Week 2 Wilsonville HS Mar 12–14). Meetings on Tue, Thu, Fri, and Sat.`;
       el.dataset.rendered = "1";
     }
 
@@ -1100,9 +1276,8 @@
           const isPast = end < today;
           const isCurrent =
             !isPast && start <= endOfLocalDay(now).getTime() && end >= today;
-          let cls = isPast ? "past" : isCurrent ? "current" : "";
-          if (li.dataset.final === "1") cls += " week-two-spotlight";
-          li.className = cls;
+          const sprintIndex = Number(li.dataset.sprintIndex);
+          li.className = sprintOverviewClass(isPast, isCurrent, sprintIndex);
         }
         return;
       }
@@ -1116,10 +1291,8 @@
           !isPast &&
           sprint.start.getTime() <= endOfLocalDay(now).getTime() &&
           sprint.end.getTime() >= today;
-        let cls = isPast ? "past" : isCurrent ? "current" : "";
-        if (sprint.final) cls += " week-two-spotlight";
-        li.className = cls;
-        li.dataset.final = sprint.final ? "1" : "0";
+        li.className = sprintOverviewClass(isPast, isCurrent, sprint.index);
+        li.dataset.sprintIndex = String(sprint.index);
         li.dataset.start = String(sprint.start.getTime());
         li.dataset.end = String(sprint.end.getTime());
         li.innerHTML =
@@ -1168,8 +1341,8 @@
       if (now < new Date(MILESTONES[1].at)) return "Build season";
       if (now < WEEK_ZERO) return "Bagged — Week Zero prep";
       if (now < new Date(MILESTONES[3].at)) return "Competition — before Week 1";
-      if (now <= SEASON_END) return "Competition — Week 1–2";
-      return "After Week 2";
+      if (now <= SEASON_END) return "Competition — Week 1";
+      return "After build season";
     }
 
     const timerEl = document.querySelector("[role=timer]");
