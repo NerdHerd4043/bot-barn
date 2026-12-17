@@ -910,14 +910,14 @@
         <strong>Five</strong> two-week sprints from kickoff through <strong>March 11</strong>.
         Week 1 competition <strong>Friday &amp; Saturday</strong> (in sprint 5).
         Week 2 at <strong>Wilsonville High School</strong>, <strong>Mar 12–14</strong>.
-        Team meetings: <strong>Tuesday, Thursday, Friday &amp; Saturday</strong>.
+        Team meetings: <strong>Tuesday, Thursday, Friday &amp; Saturday</strong> (Sat <strong>11 AM–5 PM</strong>).
       </p>
     </header>
 
     <section class="page-section countdown-section" aria-labelledby="countdown-section-heading">
       <h2 class="section-title" id="countdown-section-heading">Countdown</h2>
       <p class="section-lead">
-        Shop hours left until Week Zero (Tue, Thu &amp; Fri 2.5h · Sat 7h), from kickoff or today—whichever is later.
+        Shop hours left until Week Zero (Tue, Thu &amp; Fri 2.5h · Sat 11 AM–5 PM), from kickoff or today—whichever is later.
       </p>
       <div class="hero-card" aria-labelledby="hero-heading">
         <h3 id="hero-heading">Shop Hours till Week Zero</h3>
@@ -957,7 +957,7 @@
     <section class="page-section sprint-section" aria-labelledby="sprints-heading">
       <h2 class="section-title" id="sprints-heading">Two-week sprints &amp; meetings</h2>
       <p class="meeting-legend">
-        Meeting days shown in your local timezone. Official FIRST times are Eastern.
+        Shop meetings in your local timezone; Saturday is 11 AM–5 PM. Official FIRST times are Eastern.
         Sprints 1–3: cyan, royal, and green; <strong>sprints 4–5</strong> are highlighted deadline sprints (Week Zero scrimmage · Week 1 &amp; Mar 11).
       </p>
       <ul class="sprint-list" id="sprint-list"></ul>
@@ -1022,8 +1022,11 @@
       x.setHours(23, 59, 59, 999);
       return x;
     })();
-    /** Tue, Thu, Fri: 2.5h · Sat: 7h */
-    const SHOP_HOURS_BY_DOW = { 2: 2.5, 4: 2.5, 5: 2.5, 6: 7 };
+    /** Tue, Thu, Fri: 2.5h · Sat: 11 AM–5 PM (6h) */
+    const SHOP_HOURS_BY_DOW = { 2: 2.5, 4: 2.5, 5: 2.5, 6: 6 };
+    const MEETING_BLOCKS_BY_DOW = {
+      6: { startH: 11, startM: 0, endH: 17, endM: 0 },
+    };
     const MEETING_DOW = Object.keys(SHOP_HOURS_BY_DOW).map(Number);
 
     const dateFmt = new Intl.DateTimeFormat(undefined, {
@@ -1047,6 +1050,48 @@
       minute: "2-digit",
       timeZoneName: "short",
     });
+
+    const meetingClockFmt = new Intl.DateTimeFormat(undefined, {
+      hour: "numeric",
+      minute: "2-digit",
+    });
+
+    function setLocalTime(day, h, m) {
+      const x = new Date(day);
+      x.setHours(h, m, 0, 0);
+      return x;
+    }
+
+    function formatMeetingBlockRange(block) {
+      const base = new Date(2027, 0, 1);
+      const start = setLocalTime(base, block.startH, block.startM);
+      const end = setLocalTime(base, block.endH, block.endM);
+      return `${meetingClockFmt.format(start)}–${meetingClockFmt.format(end)}`;
+    }
+
+    function meetingTimeLabel(dow) {
+      const block = MEETING_BLOCKS_BY_DOW[dow];
+      return block ? formatMeetingBlockRange(block) : "";
+    }
+
+    function shopHoursOnDay(day, now) {
+      const dow = day.getDay();
+      const full = SHOP_HOURS_BY_DOW[dow];
+      if (full === undefined) return 0;
+
+      const block = MEETING_BLOCKS_BY_DOW[dow];
+      if (!block) return full;
+
+      const start = setLocalTime(day, block.startH, block.startM);
+      const end = setLocalTime(day, block.endH, block.endM);
+      const dayStart = startOfLocalDay(day);
+      const todayStart = startOfLocalDay(now);
+
+      if (dayStart.getTime() !== todayStart.getTime()) return full;
+      if (now >= end) return 0;
+      if (now <= start) return full;
+      return (end - now) / 3600000;
+    }
 
     function startOfLocalDay(d) {
       const x = new Date(d);
@@ -1233,7 +1278,11 @@
             const dayMs = dayStart.getTime();
             const today = dayMs === todayMs;
             const past = dayMs < todayMs;
-            return `<span class="meeting-chip${past ? " past" : ""}${today ? " today" : ""}" data-day="${dayMs}">${dateFmtLong.format(md)}</span>`;
+            const timeLabel = meetingTimeLabel(md.getDay());
+            const label = timeLabel
+              ? `${dateFmtLong.format(md)} · ${timeLabel}`
+              : dateFmtLong.format(md);
+            return `<span class="meeting-chip${past ? " past" : ""}${today ? " today" : ""}" data-day="${dayMs}">${label}</span>`;
           })
           .join("");
 
@@ -1323,8 +1372,7 @@
       let d = startOfLocalDay(shopCountFrom(now));
       const wzDay = startOfLocalDay(WEEK_ZERO);
       while (d < wzDay) {
-        const hrs = SHOP_HOURS_BY_DOW[d.getDay()];
-        if (hrs !== undefined) total += hrs;
+        total += shopHoursOnDay(d, now);
         d = addDays(d, 1);
       }
       return total;
